@@ -4,7 +4,7 @@
 
 using namespace std;
 
-void count(long long lower, long long upper, long long &res){
+void partA(long long lower, long long upper, long long &resA){
 	string num, strLow, strUp;
 	long long mid, count = 0;
 	while(lower <= upper){
@@ -14,14 +14,38 @@ void count(long long lower, long long upper, long long &res){
 			strLow = num.substr(0, mid);
 			strUp = num.substr(mid, mid); 
 			if(strLow == strUp){
-				cout << "invalid:" << lower << endl;
-				res += lower;
+				//cout << "invalid:" << lower << endl;
+				resA += lower;
 				count++;
 			}
 		}
 		lower++;
 	}
-	cout << res << endl;
+	//cout << resA << endl;
+}
+
+void partB(long long lower, long long upper, long long &resB){
+	string num, pattern;
+	long long mid, count = 0;
+	bool match = false;
+	while(lower <= upper){
+		num = to_string(lower);
+		for(int patLen = 1; patLen <= num.length() / 2; patLen++){
+			pattern = num.substr(0, patLen);
+			match = true;
+			for(int i = 0; i < num.length(); i += pattern.length()){
+				if(pattern != num.substr(i, pattern.length()))
+					match = false;
+			}
+			if(match == true){
+				resB += lower;
+				cout << lower << endl;
+				break;
+			}	
+			
+		}
+		lower++;
+	}
 }
 
 
@@ -29,7 +53,7 @@ void count(long long lower, long long upper, long long &res){
 int main(){
 	ifstream f;
 	string input;
-	long long upper, lower, res = 0;
+	long long upper, lower, resA = 0, resB = 0;
 	char delim;
 	f.open("in.txt");
 	f >> input;
@@ -37,8 +61,10 @@ int main(){
 	while(ss >> lower >> delim >> upper){
 		cout << lower << "-" << upper << endl;
 		ss >> delim;
-		count(lower, upper, res);
+		partA(lower, upper, resA);
+		partB(lower, upper, resB);
  	}
-	cout << res << endl;
+	cout <<"Part A:"<< resA << endl;
+	cout <<"Part B:"<< resB << endl;
 	return 0;
 }
