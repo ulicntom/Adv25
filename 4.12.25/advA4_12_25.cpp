@@ -4,6 +4,14 @@
 
 using namespace std;
 
+void printArr(vector<vector<int> > &in) {
+    for (vector<int> i : in) {
+        for (int &k : i)
+            cout << k;
+        cout << endl;
+    }
+}
+
 int countNeigh(vector<vector<int> > &in, int x, int y) {
     int cnt = 0;
     vector<vector<int> > offset = {{-1, 1}, {0, 1}, {1, 1}, {-1, 0}, {1, 0}, {-1, -1}, {0, -1}, {1, -1}};
@@ -22,15 +30,18 @@ void partA(vector<vector<int> > &in, int &res) {
                     res++;
 }
 void partB(vector<vector<int> > &in, int &res) {
-	int round = 1;
+    int round = 1;
     while (round > 0) {
+        printArr(in);
+        system("Sleep 0.5");
+        system("clear");
         round = 0;
         for (int i = 1; i < in.size() - 1; i++)
             for (int k = 1; k < in[i].size() - 1; k++)
                 if (in[i][k])
                     if (countNeigh(in, i, k) < 4) {
                         res++;
-						round++;
+                        round++;
                         in[i][k] = 0;
                     }
     }
@@ -65,13 +76,10 @@ int main() {
     int resA = 0, resB = 0;
     vector<vector<int> > in;
     in = parse();
-    for (vector<int> i : in) {
-        for (int &k : i)
-            cout << k;
-        cout << endl;
-    }
+
+    system("clear");
     partA(in, resA);
-	partB(in, resB);
+    partB(in, resB);
     cout << resA << endl;
-	cout << resB << endl;
+    cout << resB << endl;
 }
