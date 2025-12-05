@@ -33,8 +33,6 @@ void partB(long lower, long upper, long&resB){
 		for(int patLen = 1; patLen <= num.length() / 2; patLen++){
 			pattern = num.substr(0, patLen);
 			match = true;
-			if(num.length() % patLen != 0)
-				continue;
 			for(int i = 0; i < num.length(); i += pattern.length()){
 				if(pattern != num.substr(i, pattern.length())){
 					match = false;
