@@ -12,8 +12,8 @@ void parseDB(priority_queue<tuple<uint64_t, uint64_t>, vector<tuple<uint64_t, ui
     ifstream f;
     uint64_t test1, test2;
     size_t pos = 0;
-    f.open("in.txt");
-    //f.open("test.txt");
+    //f.open("in.txt");
+    f.open("test.txt");
     string buff = "1";
     while (getline(f, buff) && buff != "") {
         test1 = stoll(buff, &pos);

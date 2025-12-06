@@ -33,7 +33,7 @@ void partB(vector<vector<int> > &in, int &res) {
     int round = 1;
     while (round > 0) {
         printArr(in);
-        system("Sleep 0.5");
+        system("sleep 0.5");
         system("clear");
         round = 0;
         for (int i = 1; i < in.size() - 1; i++)
