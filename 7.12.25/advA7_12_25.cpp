@@ -2,7 +2,23 @@
 #include <iostream>
 #include <vector>
 
+#define SIZE 160
+
 using namespace std;
+
+void writeFile(uint64_t arr[SIZE][SIZE]){
+
+	ofstream f;
+	f.open("out.txt");
+	for(int i = 0; i < SIZE; i++){
+		for(int k = 0; k < SIZE; k++){
+			f << arr[i][k];
+			f << " ";
+		}
+		f << "\r\n";
+	}
+	
+}
 
 void partA(int& resA, uint64_t &resB) {
     ifstream f;
@@ -11,7 +27,7 @@ void partA(int& resA, uint64_t &resB) {
     f.open("in.txt");
 
     vector<string> arr;
-    uint64_t mem[160][160] = {};
+    uint64_t mem[SIZE][SIZE] = {};
 
     getline(f, buff);
     for (int i = 0; i < buff.size(); i++)
@@ -49,6 +65,7 @@ void partA(int& resA, uint64_t &resB) {
 	x = arr.size() - 1;
 	for(int i = 0; i < arr.at(x).size(); i ++)
 		resB += mem[x][i]; 
+	writeFile(mem);
 }
 
 int main() {
